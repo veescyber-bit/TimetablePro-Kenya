@@ -1,1 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TimetablePro Kenya</title>
 
+<style>
+:root{
+    --green:#166534;
+    --green-dark:#14532d;
+    --green-light:#dcfce7;
+    --bg:#f4f7f5;
+    --white:#ffffff;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e2e8f0;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:250px;
+    background:#123b2b;
+    color:white;
+    padding:24px 16px;
+    position:fixed;
+    inset:0 auto 0 0;
+    z-index:10;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:0 10px 25px;
+    border-bottom:1px solid #315644;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    background:#dcfce7;
+    color:#166534;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.logo h2{
+    font-size:18px;
+    margin:0;
+}
+
+.logo small{
+    color:#bbf7d0;
+    font-size:12px;
+}
+
+.nav-label{
+    color:#9ca3af;
+    font-size:11px;
+    letter-spacing:1px;
+    margin:28px 10px 12px;
+}
+
+.nav-btn{
+    display:flex;
+    width:100%;
+    align-items:center;
+    gap:12px;
+    padding:13px 14px;
+    color:#d1d5db;
+    border:none;
+    border-radius:9px;
+    background:transparent;
+    text-align:left;
+    margin-bottom:5px;
+}
+
+.nav-btn:hover,
+.nav-btn.active{
+    background:#246344;
+    color:white;
+}
+
+.nav-btn span:first-child{
+    width:23px;
+    font-size:18px;
+}
+
+.sidebar-footer{
+    position:absolute;
+    bottom:20px;
+    left:18px;
+    right:18px;
+    padding:14px;
+    background:#1c4a35;
+    border-radius:10px;
+    font-size:12px;
+    color:#d1fae5;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:250px;
+    width:calc(100% - 250px);
+}
+
+.topbar{
+    height:72px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px;
+}
+
+.topbar small{
+    color:var(--muted);
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    background:var(--green-light);
+    color:var(--green);
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    font-weight:bold;
+}
+
+.content{
+    padding:30px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.page-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.page-heading h1{
+    margin:0 0 8px;
+    font-size:26px;
+}
+
+.page-heading p{
+    color:var(--muted);
+    margin:0;
+    font-size:14px;
+}
+
+.btn{
+    border:none;
+    border-radius:8px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.btn-primary{
+    background:var(--green);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--green-dark);
+}
+
+.btn-secondary{
+    background:#e2e8f0;
+    color:#334155;
+}
+
+.btn-danger{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* STATISTICS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.stat-card{
+    background:white;
+    padding:22px;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.stat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-icon{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    font-size:20px;
+}
+
+.stat-card h2{
+    font-size:28px;
+    margin:18px 0 5px;
+}
+
+.stat-card p{
+    color:var(--muted);
+    margin:0;
+    font-size:13px;
+}
+
+.green{
+    background:#dcfce7;
+}
+
+.blue{
+    background:#dbeafe;
+}
+
+.orange{
+    background:#ffedd5;
+}
+
+.purple{
+    background:#f3e8ff;
+}
+
+/* PANELS */
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:22px;
+    overflow:hidden;
+}
+
+.panel-header{
+    padding:20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.panel-header h3{
+    margin:0;
+    font-size:17px;
+}
+
+.panel-body{
+    padding:20px;
+}
+
+.quick-actions{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.action-card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:20px;
+    background:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.action-card:hover{
+    border-color:#86efac;
+    transform:translateY(-2px);
+}
+
+.action-card .icon{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.action-card h4{
+    margin:0 0 8px;
+}
+
+.action-card p{
+    margin:0;
+    font-size:13px;
+    color:var(--muted);
+}
+
+/* TABLES */
+
+.table-wrap{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:500px;
+}
+
+th,td{
+    padding:14px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:14px;
+}
+
+th{
+    color:var(--muted);
+    background:#f8fafc;
+    font-size:12px;
+}
+
+tbody tr:hover{
+    background:#f8fafc;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#dcfce7;
+    color:#166534;
+    font-size:12px;
+}
+
+.empty{
+    padding:35px;
+    text-align:center;
+    color:var(--muted);
+}
+
+/* FORMS */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.form-group label{
+    font-size:13px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select{
+    border:1px solid #cbd5e1;
+    padding:11px;
+    border-radius:8px;
+    background:white;
+    width:100%;
+}
+
+.form-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+}
+
+.notice{
+    background:#f0fdf4;
+    border:1px solid #bbf7d0;
+    color:#166534;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:20px;
+    font-size:14px;
+}
+
+/* TIMETABLE */
+
+.timetable-placeholder{
+    padding:50px 20px;
+    text-align:center;
+}
+
+.timetable-placeholder .big-icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.timetable-placeholder h2{
+    margin:0 0 10px;
+}
+
+.timetable-placeholder p{
+    color:var(--muted);
+    max-width:500px;
+    margin:0 auto 20px;
+    line-height:1.6;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(0,0,0,.5);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    background:white;
+    border-radius:14px;
+    padding:25px;
+    width:100%;
+    max-width:500px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.modal-box h2{
+    margin-top:0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+    .sidebar{
+        width:70px;
+        padding:15px 8px;
+    }
+
+    .logo{
+        padding:0 4px 20px;
+        justify-content:center;
+    }
+
+    .logo-text,
+    .nav-label,
+    .nav-btn span:last-child,
+    .sidebar-footer{
+        display:none;
+    }
+
+    .nav-btn{
+        justify-content:center;
+        padding:13px 5px;
+    }
+
+    .main{
+        margin-left:70px;
+        width:calc(100% - 70px);
+    }
+
+    .topbar{
+        padding:0 15px;
+        height:60px;
+    }
+
+    .content{
+        padding:18px 12px;
+    }
+
+    .stats{
+        gap:10px;
+    }
+
+    .stat-card{
+        padding:15px;
+    }
+
+    .stat-card h2{
+        font-size:23px;
+    }
+
+    .quick-actions{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .page-heading h1{
+        font-size:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">T</div>
+        <div class="logo-text">
+            <h2>TimetablePro</h2>
+            <small>School Management</small>
+        </div>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <button class="nav-btn active" onclick="showPage('dashboard',this)">
+        <span>🏠</span><span>Dashboard</span>
+    </button>
+
+    <button class="nav-btn" onclick="showPage('classes',this)">
+        <span>🏫</span><span>Classes</span>
+    </button>
+
+    <button class="nav-btn" onclick="showPage('teachers',this)">
+        <span>👨‍🏫</span><span>Teachers</span>
+    </button>
+
+    <button class="nav-btn" onclick="showPage('subjects',this)">
+        <span>📚</span><span>Subjects</span>
+    </button>
+
+    <button class="nav-btn" onclick="showPage('timetable',this)">
+        <span>📅</span><span>Timetable</span>
+    </button>
+
+    <div class="nav-label">SETTINGS</div>
+
+    <button class="nav-btn" onclick="showPage('settings',this)">
+        <span>⚙️</span><span>School Settings</span>
+    </button>
+
+    <div class="sidebar-footer">
+        <strong>TimetablePro Kenya</strong><br>
+        Smart timetable planning
+    </div>
+
+</aside>
+
+<!-- MAIN AREA -->
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <strong id="topTitle">Dashboard</strong><br>
+        <small>School timetable management</small>
+    </div>
+
+    <div class="profile">
+        <div class="avatar">A</div>
+        <div>
+            <strong style="font-size:13px">Administrator</strong><br>
+            <small>School Admin</small>
+        </div>
+    </div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+    <div class="page-heading">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your timetable management system.</p>
+        </div>
+
+        <button class="btn btn-primary"
+        onclick="showPage('timetable')">
+        📅 Generate Timetable
+        </button>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Classes</span>
+                <span class="stat-icon green">🏫</span>
+            </div>
+            <h2 id="classCount">0</h2>
+            <p>Registered classes</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Teachers</span>
+                <span class="stat-icon blue">👨‍🏫</span>
+            </div>
+            <h2 id="teacherCount">0</h2>
+            <p>Registered teachers</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Subjects</span>
+                <span class="stat-icon orange">📚</span>
+            </div>
+            <h2 id="subjectCount">0</h2>
+            <p>Available subjects</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span>Timetables</span>
+                <span class="stat-icon purple">📅</span>
+            </div>
+            <h2 id="timetableCount">0</h2>
+            <p>Generated timetables</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <h3>Quick Actions</h3>
+        </div>
+
+        <div class="panel-body">
+            <div class="quick-actions">
+
+                <div class="action-card"
+                onclick="openModal('classModal')">
+                    <div class="icon">🏫</div>
+                    <h4>Add Class</h4>
+                    <p>Register a class or stream.</p>
+                </div>
+
+                <div class="action-card"
+                onclick="openModal('teacherModal')">
+                    <div class="icon">👨‍🏫</div>
+                    <h4>Add Teacher</h4>
+                    <p>Register teachers and their details.</p>
+                </div>
+
+                <div class="action-card"
+                onclick="openModal('subjectModal')">
+                    <div class="icon">📚</div>
+                    <h4>Add Subject</h4>
+                    <p>Set up the subjects taught.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Recent Classes</h3>
+            <button class="btn btn-secondary"
+            onclick="showPage('classes')">View All</button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Level</th>
+                        <th>Students</th>
+                    </tr>
+                </thead>
+                <tbody id="recentClasses"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- CLASSES -->
+
+<section class="page" id="classes">
+
+    <div class="page-heading">
+        <div>
+            <h1>Classes</h1>
+            <p>Manage classes and streams in your school.</p>
+        </div>
+
+        <button class="btn btn-primary"
+        onclick="openModal('classModal')">
+        + Add Class
+        </button>
+    </div>
+
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class Name</th>
+                        <th>Level</th>
+                        <th>Students</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="classTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- TEACHERS -->
+
+<section class="page" id="teachers">
+
+    <div class="page-heading">
+        <div>
+            <h1>Teachers</h1>
+            <p>Manage teaching staff.</p>
+        </div>
+
+        <button class="btn btn-primary"
+        onclick="openModal('teacherModal')">
+        + Add Teacher
+        </button>
+    </div>
+
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Teacher Name</th>
+                        <th>Staff Number</th>
+                        <th>Subjects</th>
+                        <th>Max Lessons</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="teacherTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- SUBJECTS -->
+
+<section class="page" id="subjects">
+
+    <div class="page-heading">
+        <div>
+            <h1>Subjects</h1>
+            <p>Manage school subjects and lesson requirements.</p>
+        </div>
+
+        <button class="btn btn-primary"
+        onclick="openModal('subjectModal')">
+        + Add Subject
+        </button>
+    </div>
+
+    <div class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Code</th>
+                        <th>Lessons Per Week</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- TIMETABLE -->
+
+<section class="page" id="timetable">
+
+    <div class="page-heading">
+        <div>
+            <h1>Timetable Generator</h1>
+            <p>Generate clash-free school timetables.</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        Before generating a timetable, make sure you have entered
+        your classes, teachers, subjects and lesson requirements.
+    </div>
+
+    <div class="panel">
+        <div class="timetable-placeholder">
+
+            <div class="big-icon">📅</div>
+
+            <h2>Ready to generate your timetable?</h2>
+
+            <p>
+                Our timetable engine will automatically allocate
+                subjects, teachers and lessons while checking
+                for conflicts between classes and teachers.
+            </p>
+
+            <button class="btn btn-primary"
+            onclick="checkReadiness()">
+            ⚡ Start Timetable Generator
+            </button>
+
+            <div id="readinessMessage"
+            style="margin-top:20px"></div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+    <div class="page-heading">
+        <div>
+            <h1>School Settings</h1>
+            <p>Set up your school's timetable structure.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>School Information</h3>
+        </div>
+
+        <div class="panel-body">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>School Name</label>
+                    <input id="schoolName"
+                    placeholder="Enter school name">
+                </div>
+
+                <div class="form-group">
+                    <label>School Type</label>
+                    <select id="schoolType">
+                        <option>Secondary School</option>
+                        <option>Junior School</option>
+                        <option>Senior School</option>
+                        <option>Primary School</option>
+                        <option>Mixed School</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of School Days</label>
+                    <select id="schoolDays">
+                        <option value="5">5 Days (Monday–Friday)</option>
+                        <option value="6">6 Days (Monday–Saturday)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Lessons Per Day</label>
+                    <input type="number" id="periodsPerDay"
+                    value="8" min="1" max="15">
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary"
+                onclick="saveSettings()">Save Settings</button>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- ADD CLASS MODAL -->
+
+<div class="modal" id="classModal">
+<div class="modal-box">
+
+    <h2>Add Class</h2>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Class Name</label>
+            <input id="newClassName"
+            placeholder="e.g. Grade 8 East">
+        </div>
+
+        <div class="form-group">
+            <label>Level</label>
+            <select id="newClassLevel">
+                <option>Grade 7</option>
+                <option>Grade 8</option>
+                <option>Grade 9</option>
+                <option>Grade 10</option>
+                <option>Form 1</option>
+                <option>Form 2</option>
+                <option>Form 3</option>
+                <option>Form 4</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Students</label>
+            <input type="number" id="newClassStudents"
+            placeholder="e.g. 40">
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-secondary"
+        onclick="closeModal('classModal')">Cancel</button>
+
+        <button class="btn btn-primary"
+        onclick="addClass()">Save Class</button>
+    </div>
+
+</div>
+</div>
+
+<!-- ADD TEACHER MODAL -->
+
+<div class="modal" id="teacherModal">
+<div class="modal-box">
+
+    <h2>Add Teacher</h2>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Teacher Name</label>
+            <input id="newTeacherName"
+            placeholder="Full name">
+        </div>
+
+        <div class="form-group">
+            <label>Staff Number</label>
+            <input id="newTeacherNumber"
+            placeholder="e.g. TSC12345">
+        </div>
+
+        <div class="form-group">
+            <label>Subjects</label>
+            <input id="newTeacherSubjects"
+            placeholder="e.g. Maths, Physics">
+        </div>
+
+        <div class="form-group">
+            <label>Maximum Lessons Per Week</label>
+            <input type="number" id="newTeacherLoad"
+            value="30">
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-secondary"
+        onclick="closeModal('teacherModal')">Cancel</button>
+
+        <button class="btn btn-primary"
+        onclick="addTeacher()">Save Teacher</button>
+    </div>
+
+</div>
+</div>
+
+<!-- ADD SUBJECT MODAL -->
+
+<div class="modal" id="subjectModal">
+<div class="modal-box">
+
+    <h2>Add Subject</h2>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Subject Name</label>
+            <input id="newSubjectName"
+            placeholder="e.g. Mathematics">
+        </div>
+
+        <div class="form-group">
+            <label>Subject Code</label>
+            <input id="newSubjectCode"
+            placeholder="e.g. MAT">
+        </div>
+
+        <div class="form-group">
+            <label>Lessons Per Week</label>
+            <input type="number" id="newSubjectLessons"
+            value="5" min="1">
+        </div>
+
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-secondary"
+        onclick="closeModal('subjectModal')">Cancel</button>
+
+        <button class="btn btn-primary"
+        onclick="addSubject()">Save Subject</button>
+    </div>
+
+</div>
+</div>
+
+<script>
+
+// DATA STORAGE
+
+let classes = JSON.parse(localStorage.getItem("tp_classes") || "[]");
+let teachers = JSON.parse(localStorage.getItem("tp_teachers") || "[]");
+let subjects = JSON.parse(localStorage.getItem("tp_subjects") || "[]");
+let settings = JSON.parse(localStorage.getItem("tp_settings") || "{}");
+
+function saveData(){
+    localStorage.setItem("tp_classes",JSON.stringify(classes));
+    localStorage.setItem("tp_teachers",JSON.stringify(teachers));
+    localStorage.setItem("tp_subjects",JSON.stringify(subjects));
+    updateDashboard();
+}
+
+// NAVIGATION
+
+function showPage(page,button){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    const target=document.getElementById(page);
+
+    if(target){
+        target.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(b=>{
+        b.classList.remove("active");
+    });
+
+    if(button){
+        button.classList.add("active");
+    }else{
+        document.querySelectorAll(".nav-btn").forEach(b=>{
+            if(b.getAttribute("onclick")?.includes(page)){
+                b.classList.add("active");
+            }
+        });
+    }
+
+    const titles={
+        dashboard:"Dashboard",
+        classes:"Classes",
+        teachers:"Teachers",
+        subjects:"Subjects",
+        timetable:"Timetable Generator",
+        settings:"School Settings"
+    };
+
+    document.getElementById("topTitle").textContent=titles[page]||page;
+}
+
+// MODALS
+
+function openModal(id){
+    document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+    document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+    modal.addEventListener("click",function(e){
+        if(e.target===modal){
+            modal.classList.remove("show");
+        }
+    });
+});
+
+// ADD CLASS
+
+function addClass(){
+
+    const name=document.getElementById("newClassName").value.trim();
+    const level=document.getElementById("newClassLevel").value;
+    const students=document.getElementById("newClassStudents").value;
+
+    if(!name){
+        alert("Please enter a class name.");
+        return;
+    }
+
+    classes.push({
+        id:Date.now(),
+        name,
+        level,
+        students:students||0
+    });
+
+    document.getElementById("newClassName").value="";
+    document.getElementById("newClassStudents").value="";
+
+    closeModal("classModal");
+    saveData();
+}
+
+// ADD TEACHER
+
+function addTeacher(){
+
+    const name=document.getElementById("newTeacherName").value.trim();
+    const number=document.getElementById("newTeacherNumber").value.trim();
+    const teacherSubjects=document.getElementById("newTeacherSubjects").value.trim();
+    const load=document.getElementById("newTeacherLoad").value;
+
+    if(!name){
+        alert("Please enter the teacher's name.");
+        return;
+    }
+
+    teachers.push({
+        id:Date.now(),
+        name,
+        number,
+        subjects:teacherSubjects,
+        load:load||30
+    });
+
+    document.getElementById("newTeacherName").value="";
+    document.getElementById("newTeacherNumber").value="";
+    document.getElementById("newTeacherSubjects").value="";
+
+    closeModal("teacherModal");
+    saveData();
+}
+
+// ADD SUBJECT
+
+function addSubject(){
+
+    const name=document.getElementById("newSubjectName").value.trim();
+    const code=document.getElementById("newSubjectCode").value.trim();
+    const lessons=document.getElementById("newSubjectLessons").value;
+
+    if(!name){
+        alert("Please enter a subject name.");
+        return;
+    }
+
+    subjects.push({
+        id:Date.now(),
+        name,
+        code,
+        lessons:lessons||5
+    });
+
+    document.getElementById("newSubjectName").value="";
+    document.getElementById("newSubjectCode").value="";
+
+    closeModal("subjectModal");
+    saveData();
+}
+
+// DELETE RECORDS
+
+function deleteRecord(type,id){
+
+    if(!confirm("Are you sure you want to delete this record?")){
+        return;
+    }
+
+    if(type==="class"){
+        classes=classes.filter(x=>x.id!==id);
+    }
+
+    if(type==="teacher"){
+        teachers=teachers.filter(x=>x.id!==id);
+    }
+
+    if(type==="subject"){
+        subjects=subjects.filter(x=>x.id!==id);
+    }
+
+    saveData();
+}
+
+// RENDER TABLES
+
+function renderClasses(){
+
+    const tbody=document.getElementById("classTable");
+
+    if(classes.length===0){
+        tbody.innerHTML=`
+        <tr><td colspan="4" class="empty">
+        No classes added yet.
+        </td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML=classes.map(c=>`
+        <tr>
+            <td><strong>${escapeHTML(c.name)}</strong></td>
+            <td>${escapeHTML(c.level)}</td>
+            <td>${escapeHTML(String(c.students))}</td>
+            <td>
+                <button class="btn btn-danger"
+                onclick="deleteRecord('class',${c.id})">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+
+    document.getElementById("recentClasses").innerHTML=
+    classes.slice(-5).reverse().map(c=>`
+        <tr>
+            <td>${escapeHTML(c.name)}</td>
+            <td>${escapeHTML(c.level)}</td>
+            <td>${escapeHTML(String(c.students))}</td>
+        </tr>
+    `).join("");
+}
+
+function renderTeachers(){
+
+    const tbody=document.getElementById("teacherTable");
+
+    if(teachers.length===0){
+        tbody.innerHTML=`
+        <tr><td colspan="5" class="empty">
+        No teachers added yet.
+        </td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML=teachers.map(t=>`
+        <tr>
+            <td><strong>${escapeHTML(t.name)}</strong></td>
+            <td>${escapeHTML(t.number||"-")}</td>
+            <td>${escapeHTML(t.subjects||"-")}</td>
+            <td>${escapeHTML(String(t.load))}</td>
+            <td>
+                <button class="btn btn-danger"
+                onclick="deleteRecord('teacher',${t.id})">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+function renderSubjects(){
+
+    const tbody=document.getElementById("subjectTable");
+
+    if(subjects.length===0){
+        tbody.innerHTML=`
+        <tr><td colspan="4" class="empty">
+        No subjects added yet.
+        </td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML=subjects.map(s=>`
+        <tr>
+            <td><strong>${escapeHTML(s.name)}</strong></td>
+            <td>${escapeHTML(s.code||"-")}</td>
+            <td>${escapeHTML(String(s.lessons))}</td>
+            <td>
+                <button class="btn btn-danger"
+                onclick="deleteRecord('subject',${s.id})">Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+// DASHBOARD
+
+function updateDashboard(){
+
+    document.getElementById("classCount").textContent=classes.length;
+    document.getElementById("teacherCount").textContent=teachers.length;
+    document.getElementById("subjectCount").textContent=subjects.length;
+
+    document.getElementById("timetableCount").textContent=
+    localStorage.getItem("tp_timetable_count")||0;
+
+    renderClasses();
+    renderTeachers();
+    renderSubjects();
+}
+
+// SETTINGS
+
+function saveSettings(){
+
+    settings={
+        schoolName:document.getElementById("schoolName").value,
+        schoolType:document.getElementById("schoolType").value,
+        days:document.getElementById("schoolDays").value,
+        periods:document.getElementById("periodsPerDay").value
+    };
+
+    localStorage.setItem("tp_settings",JSON.stringify(settings));
+
+    alert("School settings saved successfully!");
+}
+
+// TIMETABLE READINESS
+
+function checkReadiness(){
+
+    const message=document.getElementById("readinessMessage");
+
+    if(classes.length===0||teachers.length===0||subjects.length===0){
+
+        message.innerHTML=`
+        <div class="notice">
+        <strong>Not ready yet!</strong><br>
+        Please add at least one class, one teacher and one subject.
+        <br><br>
+        Classes: ${classes.length}<br>
+        Teachers: ${teachers.length}<br>
+        Subjects: ${subjects.length}
+        </div>`;
+
+        return;
+    }
+
+    message.innerHTML=`
+    <div class="notice">
+    <strong>Setup complete!</strong><br>
+    You have registered ${classes.length} classes,
+    ${teachers.length} teachers and ${subjects.length} subjects.
+    <br><br>
+    The timetable-generation engine will be added in our next development stage.
+    </div>`;
+}
+
+// HTML SECURITY
+
+function escapeHTML(value){
+
+    return String(value).replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[char];
+    });
+}
+
+// LOAD SAVED SETTINGS
+
+if(settings.schoolName){
+    document.getElementById("schoolName").value=settings.schoolName;
+}
+
+if(settings.schoolType){
+    document.getElementById("schoolType").value=settings.schoolType;
+}
+
+if(settings.days){
+    document.getElementById("schoolDays").value=settings.days;
+}
+
+if(settings.periods){
+    document.getElementById("periodsPerDay").value=settings.periods;
+}
+
+updateDashboard();
+
+</script>
+
+</body>
+</html>
